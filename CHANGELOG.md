@@ -4,13 +4,14 @@ All notable changes to the SEZOY Client Connector binaries are documented
 here. Versions follow semantic versioning; the version reported by a binary
 (`--version`) is the release tag without the leading `v`.
 
-## v0.1.1 — first public binary release (2026-12-16)
+## v0.1.2 — second public binary release (2026-12-16)
 
-First public release of the prebuilt connector binaries (six assets:
+Second public release of the prebuilt connector binaries (six assets:
 Windows/WinPE and Linux musl, each for i686, x86_64 and arm64). Built from
-`tekdt/sezoy-connector` at commit `b66cbaa`. The SEZOY boot server fetches
-the latest release on demand and verifies each asset against its published
-sha256 `digest`.
+`tekdt/sezoy-connector` at commit `3d6eab4`. This is a full release (not a
+pre-release), so the SEZOY boot server fetches it on demand from
+`releases/latest` and verifies each asset against its published sha256
+`digest`.
 
 ### Performance (Range download path, GAP-127)
 
@@ -38,13 +39,18 @@ sha256 `digest`.
 
 | Asset | SHA-256 |
 | --- | --- |
-| `sezoy-connector-i686.exe` | `be936024f5031930abb9517a38691e2333ced4454b1a6f6585eea492eb20a30d` |
-| `sezoy-connector-x86_64.exe` | `03ea74b0a3c424879487f07c9e61177a3fc43befe71c91fa5129228f4f390227` |
-| `sezoy-connector-arm64.exe` | `3ca3db0838401a5e2d0b527c1caab6aed5b92c5eb706f7850f5fc287b551f859` |
-| `sezoy-connector-i686` | `68cbed31ec71494ea7bdd0d84a2cb5fb674ee7fec999b8d6f788d7717effa330` |
-| `sezoy-connector-x86_64` | `e748727d0910c571eab191df5c1477a1708766ff35a6334fb48c55eceef3a25a` |
-| `sezoy-connector-arm64` | `f7e103acc9071246a5493230ec76147395d5ff64f73f92a8243c2e81a9936c29` |
+| `sezoy-connector-i686.exe` | `9c3c78b50dedf689bdcaf584f3def30616025042c917d4653bf0d9bfefdce98a` |
+| `sezoy-connector-x86_64.exe` | `782b5e92b60859660bd15319f90ebaa8e57b1571d01209c212c67147e2f34e61` |
+| `sezoy-connector-arm64.exe` | `463dbe761b0615d253ec4573498e7e7a12bc83dc1c6f30b1a6bb3b9436fd444d` |
+| `sezoy-connector-i686` | `7a835c55df608bc562755b111bb8f919f74ce20e8be1496ff480f56a3ec88c0d` |
+| `sezoy-connector-x86_64` | `a2e396784ed43275db930d8a171efbc3e1a20a37e7d7104c8914acdb33400be4` |
+| `sezoy-connector-arm64` | `cc1e8c4ea0aedab184839788cdc5c6ca8454b996efea30c8d9de2d3bf96ab141` |
 
 The Windows binaries are static-CRT builds for WinPE; the Linux binaries are
 fully static musl builds (no `PT_INTERP`, no `PT_DYNAMIC`) for the minimal
 Stage 1 environment.
+
+## v0.1.1 — first public binary release (2026-11-30, pre-release)
+
+Initial beta of the connector binaries (six assets). Superseded by `v0.1.2`;
+use that release. This entry is kept for history only and lists no hashes.
