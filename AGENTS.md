@@ -28,6 +28,18 @@ tag `v0.2.0` ⇒ tên release `v0.2.0`. Ví dụ **sai** (đã mắc ở v0.2.0 
 - Binary `--version` báo cùng số không chữ `v` (theo CHANGELOG mục đầu repo).
 - Đổi tên release đã tạo chỉ qua API/GitHub UI và giữ nguyên chuẩn này.
 
+## CHANGELOG — chỉ ghi lỗi kỹ thuật người dùng thấy (`CH-1266`)
+
+Mỗi phiên bản **bắt buộc** có mục CHANGELOG, nhưng repo này **chỉ chứa binary** — repo nguồn
+(`sezoy-connector`) không public. Vì vậy CHANGELOG chỉ ghi **ngắn gọn vấn đề kỹ thuật người
+dùng gặp đã được fix**, ví dụ: "đăng nhập thất bại sau khi cài lại hệ điều hành".
+
+- **Không** mô tả thiết kế, kiến trúc, luồng xử lý nội bộ.
+- **Không** nêu tên file/hàm/API/biến mã nguồn, không liệt kê từng fix trong mã nguồn.
+- **Không** ghi mã kế hoạch nội bộ (`CH-*`, `GAP-*`, `OD-*`...) hay commit hash của repo nguồn.
+- Được phép: bảng SHA-256 của asset (toàn vẹn file), ghi chú tương thích người dùng thấy được
+  (Windows/WinPE, Linux), và câu fix ngắn như trên.
+
 ## Ghi chú khác
 
 - Repo này chứa **release assets** (binary phát hành) + CHANGELOG/README — không chứa mã nguồn.
