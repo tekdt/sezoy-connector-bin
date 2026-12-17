@@ -29,38 +29,20 @@ release `digest` of each asset).
 | `sezoy-connector-x86_64` | `25ef2f12e32883bb8825cfad759bd0683e412382e034fe323d642522e1f34658` |
 | `sezoy-connector-arm64` | `d236da657d1df8c88a4cdd70527c01e5f74ae46db3941bcd2c4548a4b7d39d8a` |
 
-## v0.1.2 — second public binary release (2026-12-16)
+## v0.1.2 (2026-12-16)
 
-Second public release of the prebuilt connector binaries (six assets:
-Windows/WinPE and Linux musl, each for i686, x86_64 and arm64). Built from
-`tekdt/sezoy-connector` at commit `3d6eab4`. This is a full release (not a
-pre-release), so the SEZOY boot server fetches it on demand from
-`releases/latest` and verifies each asset against its published sha256
-`digest`.
+Full release (not a pre-release): the SEZOY boot server fetches it on
+demand from `releases/latest` and verifies each asset against its
+published sha256 `digest`.
 
-### Performance (Range download path, GAP-127)
+### Fixes
 
-- Parallel Range fetching with a producer pool, ticket-flight limiting and
-  BDP-window growth from the first reads.
-- Token-bucket handling of SaaS `429 rate_limited` responses with a
-  two-level cache, replacing retry storms against the ticket endpoint.
-- 1 MiB pieces and refill-on-failure pacing to cut ticket churn.
+- Fixed slow or failed downloads on slow networks.
+- Fixed connection failures while the network is still being set up
+  after boot.
+- Fixed failed connections after the server was busy or rate-limited.
 
-### Reliability
-
-- Ticket requests retry with backoff and honour server `Retry-After`
-  (clamped to a safe range); DNS resolution retries while DHCP settles in
-  WinPE.
-- iSCSI authority fixed to the dedicated connector port; local bind
-  validation accepts only that fixed port.
-- Multi-tunnel striping and a pipelined bidirectional relay on a
-  multi-threaded runtime.
-
-### Logging
-
-- All log and error strings in English; tokens and tickets are never logged.
-
-### SHA-256 of release assets
+### Assets
 
 | Asset | SHA-256 |
 | --- | --- |
