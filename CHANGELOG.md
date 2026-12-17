@@ -4,6 +4,35 @@ All notable changes to the SEZOY Client Connector binaries are documented
 here. Versions follow semantic versioning; the version reported by a binary
 (`--version`) is the release tag without the leading `v`.
 
+## v0.2.0 — board-UUID ticket bind (2026-12-17)
+
+Built from `tekdt/sezoy-connector` at commit `00daba4`. Full release (not a
+pre-release): the SEZOY boot server fetches it from `releases/latest` and
+verifies each asset against its published sha256 `digest`.
+
+### Security
+
+- The connector now sends its SMBIOS/DMI board UUID (`uuid`) with the
+  ticket request (Windows/WinPE via `GetSystemFirmwareTable`, Linux via
+  `/sys/class/dmi/id/product_uuid`), so SaaS can bind the data path to
+  the same machine that passed phase 1. A leaked child-token secret can
+  no longer bypass `hardware_lock` by calling the ticket endpoint
+  directly. Missing UUID keeps the old client behaviour.
+
+### Assets
+
+Six connector binaries (asset hashes below, also published as the GitHub
+release `digest` of each asset).
+
+| Asset | SHA-256 |
+| --- | --- |
+| `sezoy-connector-i686.exe` | `b5e5b0a7f0ea9b86cea28f6a07904af9a4e9c7d684594de09ca50c176e8634d9` |
+| `sezoy-connector-x86_64.exe` | `3dc93528862a3bbae1fe6f929771363bc89a268d1e4b066df2c84f6aceb15471` |
+| `sezoy-connector-arm64.exe` | `d6599f08cd242f738c1f11ce03a7dcb5d43a4abc5cc6ba497e1cf29cbf217114` |
+| `sezoy-connector-i686` | `e54af4a9cb53f7b71adc9f68c73ccf66be455d7313a7d596971912d4218f0026` |
+| `sezoy-connector-x86_64` | `25ef2f12e32883bb8825cfad759bd0683e412382e034fe323d642522e1f34658` |
+| `sezoy-connector-arm64` | `d236da657d1df8c88a4cdd70527c01e5f74ae46db3941bcd2c4548a4b7d39d8a` |
+
 ## v0.1.2 — second public binary release (2026-12-16)
 
 Second public release of the prebuilt connector binaries (six assets:
